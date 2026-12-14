@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibration test & measurement · Q-VAIbe</title>
+<meta name="description" content="Vision-based vibration measurement and damage detection at the Q-VAIbe research group.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%234cc9f0' stroke-width='3.5'/%3E%3Cpath d='M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0' fill='none' stroke='%23b388ff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 27l9 9' stroke='%237ae582' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="Q-VAIbe home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".55" stop-color="#7ae582"/><stop offset="1" stop-color="#b388ff"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
+        <path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>Q-<b>VAI</b>be</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="vibration.html">Vibration</a></li>
+        <li><a href="trustworthy-ai.html">Trustworthy AI</a></li>
+        <li><a href="quantum-ml.html">Quantum ML</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#contact" class="btn primary">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top" class="vib">
+<section class="hero small" aria-label="Vibration test & measurement">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <a class="back" href="index.html">← Q-VAIbe home</a>
+    <div class="eyebrow" style="color:var(--c)">Pillar 01</div>
+    <h1>Vibration test &amp; measurement</h1>
+    <p class="lead">Seeing how structures move, with cameras instead of sensor networks, to detect damage early.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">The idea</div>
+    <h2 class="rv">Structures tell us how healthy they are, if we listen</h2>
+    <p class="sub rv">Every structure has natural frequencies, damping ratios and mode shapes that depend on its mass, stiffness and boundary conditions. Damage such as a crack, delamination or loosened joint changes the stiffness, and with it the way the structure vibrates. Measuring these changes reliably is the basis of vibration-based structural health monitoring.</p>
+    <div class="callout rv"><strong>The bottleneck is sensing.</strong> Accelerometers need wiring, access and installation time, and they give only a handful of measurement points. Cameras can observe the whole structure at once.</div>
+    <div class="grid g3" style="margin-top:46px">
+      <article class="card theme rv"><h3>Contactless</h3><p>Nothing is attached to the structure, so there is no added mass, no wiring and no access to hazardous places.</p><div style="margin-top:14px"></div></article>
+      <article class="card theme rv"><h3>Dense</h3><p>A single camera can track hundreds or thousands of points, giving detailed mode shapes and better damage localisation.</p><div style="margin-top:14px"></div></article>
+      <article class="card theme rv"><h3>Flexible and low-cost</h3><p>Standard or high-speed cameras can be moved and re-aimed quickly, which suits repeated inspection and difficult-to-reach assets.</p><div style="margin-top:14px"></div></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">The pipeline</div>
+    <h2 class="rv">From pixels to damage indicators</h2>
+    <div class="pipe rv">
+      <div class="step"><div class="n" style="--c:var(--vib)">01</div><h4>Capture</h4><p>Video of the structure under ambient or controlled excitation, from conventional, high-speed or event-based cameras.</p></div>
+      <div class="step"><div class="n" style="--c:var(--vib)">02</div><h4>Extract motion</h4><p>Optical flow, point and feature tracking, phase-based methods and learned motion estimators turn frames into displacement signals.</p></div>
+      <div class="step"><div class="n" style="--c:var(--vib)">03</div><h4>Identify modes</h4><p>Operational modal analysis estimates natural frequencies, damping and mode shapes from the measured response.</p></div>
+      <div class="step"><div class="n" style="--c:var(--vib)">04</div><h4>Detect damage</h4><p>Changes in modal features, or learned representations, reveal, locate and classify damage.</p></div>
+    </div>
+    <div class="detail" style="margin-top:70px">
+      <div class="txt rv">
+        <h3>Try it: mode shapes and a crack</h3>
+        <p class="sub" style="font-size:1rem">Choose a mode and introduce damage in the simulated beam. The tracked markers follow the mode shape, and the frequency shifts by an amount that depends on where the damage sits relative to that mode. Some modes are almost blind to damage at a particular location, which is why using several modes matters.</p>
+      </div>
+      <div class="panel rv">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Mode number" id="modeSeg">
+            <button aria-pressed="true" data-m="1">Mode 1</button><button aria-pressed="false" data-m="2">Mode 2</button><button aria-pressed="false" data-m="3">Mode 3</button><button aria-pressed="false" data-m="4">Mode 4</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="dmg"> Introduce damage</label>
+        </div>
+        <canvas id="beam" height="290" aria-label="Animated beam with camera tracking markers showing a vibration mode shape"></canvas>
+        <div class="readout">
+          <div><span>Frequency</span><b id="rf">12.4 Hz</b></div>
+          <div><span>Shift vs. healthy</span><b id="rs">0.0 %</b></div>
+          <div><span>Status</span><b id="rst" style="color:var(--ai)">Healthy</b></div>
+        </div>
+        <div class="cap"><span>Interactive illustration: camera markers track a vibrating beam. Slowed down; values are illustrative.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Research themes</div>
+    <h2 class="rv">What we work on</h2>
+    <div class="grid g2" style="margin-top:40px">
+      <article class="card theme rv"><h3>Vision-based vibration measurement</h3><p>Accurate, sub-pixel measurement of structural motion from video, robust to noise, lighting and camera movement.</p><ul><li>Optical flow, point tracking and phase-based motion extraction</li><li>Learned motion estimators and uncertainty of the extracted signals</li><li>Compensating camera motion and environmental disturbances</li></ul><div style="margin-top:14px"><span class="tag">Computer vision</span><span class="tag">Sub-pixel</span><span class="tag">Robustness</span></div></article>
+      <article class="card theme rv"><h3>Event-based and high-speed sensing</h3><p>Event cameras report brightness changes asynchronously, with very high temporal resolution and low data rates, which is attractive for vibration measurement.</p><ul><li>Modal parameter estimation directly from event streams</li><li>Handling sparse, asynchronous data</li></ul><div style="margin-top:14px"><span class="tag">Event cameras</span><span class="tag">Modal analysis</span></div></article>
+      <article class="card theme rv"><h3>Damage detection and classification</h3><p>Turning vibration features into dependable decisions about structural condition.</p><ul><li>Vibration-based quality classification, for example of turbine blades</li><li>Ensemble classifiers and information fusion, including Dempster–Shafer theory</li><li>Classification that accounts for measurement uncertainty</li></ul><div style="margin-top:14px"><span class="tag">Machine learning</span><span class="tag">Fusion</span><span class="tag">Uncertainty</span></div></article>
+      <article class="card theme rv"><h3>From the lab to the field</h3><p>Methods have to work outside the laboratory, with real structures, real weather and limited data.</p><ul><li>Complementary sensing such as fibre Bragg grating networks for infrastructure monitoring</li><li>Lightweight models that can run on the edge</li><li>Validation on specimens and real assets</li></ul><div style="margin-top:14px"><span class="tag">Field testing</span><span class="tag">Edge AI</span></div></article>
+    </div>
+    <h3 style="font-size:1.25rem;margin-top:60px" class="rv">Target application areas</h3>
+    <p style="margin-top:16px" class="rv"><span class="chip big">Aerospace structures</span><span class="chip big">Turbine blades and rotating machinery</span><span class="chip big">Bridges and civil infrastructure</span><span class="chip big">Road monitoring</span><span class="chip big">Laboratory test specimens</span></p>
+    <p class="notice" style="margin-top:20px">These show where the methods are intended to be used, not a list of completed projects.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Output</div>
+    <h2 class="rv">Related publications</h2>
+    <div class="pubs">
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2026</div><div><h4>Scalable road infrastructure monitoring using embedded fiber Bragg grating sensors based on wavelet scattering-long short-term memory autoencoder</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Navid Hasheminejad, Nasser Ghaderi, David Hernando et al.</p><p><em>Automation in Construction 182, 106724</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2026</div><div><h4>Framework for event-based modal parameter estimation</h4><p>Yunhyeok Han, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1375</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2025</div><div><h4>Field and experimental evaluation of a probabilistic-based health indicator for efficient road health monitoring via FBG sensor network</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Nasser Ghaderi, Navid Hasheminejad, Nizar Lajnef, Wim Van den Bergh, David Hernando</p><p><em>Structural Health Monitoring, 14759217251393491</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2025</div><div><h4>Data Compression of Large-Scale FBG Sensor Networks for Health Monitoring Applications</h4><p>Ali Golmohammadi, Navid Hasheminejad, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Nizar Lajnef, Wim Van den Bergh, David Hernando</p><p><em>RILEM Spring Convention and Conference, 537–547</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2023</div><div><h4>Integrated interval Mahalanobis classification system for the quality classification of turbine blades based on vibrational data incorporating measurement uncertainty</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring 22(1), 166–179</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>A novel multi-classifier information fusion based on Dempster–Shafer theory: application to vibration-based fault detection</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring 21(2), 596–612</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>An ensemble classifier for vibration-based quality monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Mechanical Systems and Signal Processing 165, 108341</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>CNN-DST: ensemble deep learning based on Dempster-Shafer theory for vibration-based fault recognition</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring, 14759217211050012</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Mahalanobis classification system (MCS) integrated with binary particle swarm optimization for robust quality classification of complex metallic turbine blades</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim Van Paepegem, Mathias Kersemans</p><p><em>Mechanical Systems and Signal Processing 146, 107060</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Vibrational quality classification of metallic turbine blades under measurement uncertainty</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim V Paepegem, Mathias Kersemans</p><p><em>arXiv preprint arXiv:2110.09099</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Data preparation for training CNNs: Application to vibration-based condition monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>1st NeurIPS Data-Centric AI workshop (DCAI 2021)</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Vibration-based condition monitoring by ensemble deep learning</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>European NDT &amp; CM2021</em></p></div><span class="tag">Vibration</span></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn ghost" href="https://scholar.google.com/citations?user=Aw7ir7gAAAAJ&hl=en" target="_blank" rel="noopener">Full profile on Google Scholar →</a></p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker grad">Keep exploring</div>
+    <h2 class="rv">The other pillars</h2>
+    <div class="pillar-links"><a class="card pill rv" href="trustworthy-ai.html" style="--c:var(--ai)"><small>Pillar 02</small><h3>Trustworthy AI &amp; NAS</h3><p>Green, uncertainty-aware and transparent neural architecture search.</p></a><a class="card pill rv" href="quantum-ml.html" style="--c:var(--qm)"><small>Pillar 03</small><h3>Quantum machine learning</h3><p>Hybrid quantum-classical models and quantum architecture search.</p></a></div>
+    <div style="margin-top:56px;text-align:center"><a class="btn primary" href="index.html#contact">Work or study with us →</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:1.05rem"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:26px;height:26px"><circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/><path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/><path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/></svg><span>Q-<b>VAI</b>be</span></div>
+    <span>© <span id="yr">2026</span> Q-VAIbe research group. All rights reserved.</span>
+  </div>
+</footer>
+<div id="tip" role="status"></div>
+</body>
+</html>

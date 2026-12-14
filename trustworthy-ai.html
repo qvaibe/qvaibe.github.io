@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trustworthy AI & Neural Architecture Search · Q-VAIbe</title>
+<meta name="description" content="Green, uncertainty-aware and transparent Neural Architecture Search at the Q-VAIbe research group.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%234cc9f0' stroke-width='3.5'/%3E%3Cpath d='M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0' fill='none' stroke='%23b388ff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 27l9 9' stroke='%237ae582' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="Q-VAIbe home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".55" stop-color="#7ae582"/><stop offset="1" stop-color="#b388ff"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
+        <path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>Q-<b>VAI</b>be</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="vibration.html">Vibration</a></li>
+        <li><a href="trustworthy-ai.html">Trustworthy AI</a></li>
+        <li><a href="quantum-ml.html">Quantum ML</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#contact" class="btn primary">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top" class="ai">
+<section class="hero small" aria-label="Trustworthy AI & Neural Architecture Search">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <a class="back" href="index.html">← Q-VAIbe home</a>
+    <div class="eyebrow" style="color:var(--c)">Pillar 02</div>
+    <h1>Trustworthy AI &amp; <span class="grad">Neural Architecture Search</span></h1>
+    <p class="lead">Networks that are efficient, honest about what they know, and understandable, designed that way from the start.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">The idea</div>
+    <h2 class="rv">Design the network, and design the trust in</h2>
+    <p class="sub rv">Neural networks used to monitor aircraft, bridges or machinery must be more than accurate. They should be efficient to build and run, honest about their uncertainty, and understandable to the engineers who rely on them. Neural Architecture Search (NAS) is our tool: it lets us treat these requirements as design goals the search itself optimises.</p>
+    <div class="detail flip">
+      <div class="panel rv">
+        <svg id="nas" viewBox="0 0 560 320" role="img" aria-label="Search space of candidate operations with one highlighted architecture path"></svg>
+        <div class="cap"><span>NAS explores a space of candidate operations; the highlighted path is one selected architecture.</span></div>
+      </div>
+      <div class="txt rv">
+        <h3>What is Neural Architecture Search?</h3>
+        <ul>
+          <li><strong>Search space:</strong> the set of operations and connections a network may be built from, designed for the data at hand, such as vibration signals or video.</li>
+          <li><strong>Search strategy:</strong> evolutionary, reinforcement-learning, gradient-based or Bayesian methods that explore that space.</li>
+          <li><strong>Performance estimation:</strong> ways to judge a candidate cheaply, such as weight sharing or training-free proxies, so the search does not become the most expensive part of the project.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Three kinds of trust</div>
+    <h2 class="rv">What trustworthy means for us</h2>
+    <div class="grid g3 trust" style="margin-top:44px">
+      <article class="card pill rv" style="--c:var(--ai)"><h3>Green AI</h3><p>The cost of AI, in energy and carbon, is part of its quality.</p>
+        <ul><li>Energy and FLOP-aware search objectives</li><li>Compact models for edge devices and continuous monitoring</li><li>Training-free proxies to cut search cost</li><li>Reporting the footprint of experiments</li></ul></article>
+      <article class="card pill rv" style="--c:var(--vib)"><h3>Uncertainty-aware AI</h3><p>A model should know when it might be wrong.</p>
+        <ul><li><strong>Reliable:</strong> calibrated predictive uncertainty, for example with ensembles, Bayesian or Gaussian-process components, or conformal prediction</li><li><strong>Robust:</strong> stable under sensor noise, missing data, distribution shift and adversarial perturbation</li><li>Flagging low-confidence cases for human review</li></ul></article>
+      <article class="card pill rv" style="--c:#ffb454"><h3>Transparent AI</h3><p>People should be able to see why a decision was made.</p>
+        <ul><li><strong>Explainability:</strong> attribution maps, counterfactuals and post-hoc explanations</li><li><strong>Interpretability:</strong> architectures that are readable by design</li><li>Explanations that match physical expectations of damage</li></ul></article>
+    </div>
+    <div class="callout rv"><strong>Trust is a trade-off.</strong> A bigger network may be more accurate but costs more energy and is harder to interpret. Multi-objective NAS makes these trade-offs explicit and returns a set of best compromises instead of a single winner.</div>
+    <div style="margin-top:56px">
+    <div class="panel rv" style="margin-top:44px">
+      <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
+        <div><h3 style="font-size:1.35rem">Trade-offs in trustworthy NAS</h3><p class="sub" style="font-size:.95rem">Each dot is a candidate architecture. Switch the objective to see how the Pareto-optimal set changes.</p></div>
+        <div class="seg" id="paretoSeg" role="group" aria-label="Second objective" style="--c:var(--ai)">
+          <button aria-pressed="true" data-k="energy">Energy (Green)</button>
+          <button aria-pressed="false" data-k="ece">Calibration error (Uncertainty)</button>
+          <button aria-pressed="false" data-k="cx">Complexity (Transparent)</button>
+        </div>
+      </div>
+      <svg id="pareto" viewBox="0 0 720 360" role="img" aria-label="Scatter plot of accuracy versus a trust objective with Pareto front"></svg>
+      <div class="cap"><span>Illustrative synthetic data to explain the concept, not experimental results.</span><span><span style="color:var(--ai)">●</span> Pareto-optimal &nbsp; <span style="color:#5a6788">●</span> dominated</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Research directions</div>
+    <h2 class="rv">What we work on</h2>
+    <div class="grid g2" style="margin-top:40px">
+      <article class="card theme rv"><h3>Multi-objective and trust-aware NAS</h3><p>Putting energy, calibration, robustness and interpretability into the search objective instead of checking them afterwards.</p><ul><li>Pareto-based search across accuracy and trust criteria</li><li>Efficient evaluation with proxies and weight sharing</li></ul><div style="margin-top:14px"><span class="tag">NAS</span><span class="tag">Multi-objective</span></div></article>
+      <article class="card theme rv"><h3>Automated networks for industrial and monitoring data</h3><p>Search spaces and pipelines tailored to real engineering data, which is often small, noisy and imbalanced.</p><ul><li>Automated neural network generation for industrial datasets</li><li>Architectures for vibration signals and vision-based measurements</li></ul><div style="margin-top:14px"><span class="tag">AutoML</span><span class="tag">Industrial data</span></div></article>
+      <article class="card theme rv"><h3>Robust and interpretable prediction</h3><p>Combining the flexibility of neural networks with the calibrated uncertainty of probabilistic models.</p><ul><li>Neural networks combined with Gaussian processes</li><li>Uncertainty quantification in computational science and engineering</li></ul><div style="margin-top:14px"><span class="tag">Uncertainty</span><span class="tag">Gaussian processes</span></div></article>
+      <article class="card theme rv"><h3>Surveying and sustainability</h3><p>Mapping the NAS field and asking what AI costs, including in materials and composites.</p><ul><li>Systematic review of Neural Architecture Search</li><li>Life-cycle thinking for AI-enabled systems</li></ul><div style="margin-top:14px"><span class="tag">Review</span><span class="tag">Sustainability</span></div></article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Output</div>
+    <h2 class="rv">Related publications</h2>
+    <div class="pubs">
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2026</div><div><h4>An edge-enabled lightweight intelligent framework for structural health monitoring with strain-temperature sensing using wavelet scattering and 1D convolutional autoencoders</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Navid Hasheminejad, Wim Van den bergh, David Hernando</p><p><em>Journal of Civil Structural Health Monitoring 16(5), 69</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Systematic review on neural architecture search</h4><p>Sasan Salmani Pour Avval, Nathan D Eskue, Roger M Groves, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Artificial Intelligence Review 58(3), 73</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Automated neural network generation for industrial datasets, application to laser powder bed fusion</h4><p>Sasan Salmani Pour Avval, Titouan Abadie, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Journal of Intelligent Manufacturing, 1–13</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Combining Neural Networks with Gaussian Processes for Robust and Interpretable Prediction</h4><p>Amalia Macali, Georgios Soimoiris, Nathan Eskue, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>6th International Conference on Uncertainty Quantification in Computational Science and Engineering, UNCECOMP 2025</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2024</div><div><h4>Retrosynthetic life cycle assessment: a short perspective on the sustainability of integrating thermoplastics and artificial intelligence into composite systems</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Baris Kumru</p><p><em>Advanced Sustainable Systems 8(5), 2300543</em></p></div><span class="tag">Trustworthy AI</span></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn ghost" href="https://scholar.google.com/citations?user=Aw7ir7gAAAAJ&hl=en" target="_blank" rel="noopener">Full profile on Google Scholar →</a></p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker grad">Keep exploring</div>
+    <h2 class="rv">The other pillars</h2>
+    <div class="pillar-links"><a class="card pill rv" href="vibration.html" style="--c:var(--vib)"><small>Pillar 01</small><h3>Vibration test &amp; measurement</h3><p>Seeing structures move with cameras and detecting damage early.</p></a><a class="card pill rv" href="quantum-ml.html" style="--c:var(--qm)"><small>Pillar 03</small><h3>Quantum machine learning</h3><p>Hybrid quantum-classical models and quantum architecture search.</p></a></div>
+    <div style="margin-top:56px;text-align:center"><a class="btn primary" href="index.html#contact">Work or study with us →</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:1.05rem"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:26px;height:26px"><circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/><path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/><path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/></svg><span>Q-<b>VAI</b>be</span></div>
+    <span>© <span id="yr">2026</span> Q-VAIbe research group. All rights reserved.</span>
+  </div>
+</footer>
+<div id="tip" role="status"></div>
+</body>
+</html>

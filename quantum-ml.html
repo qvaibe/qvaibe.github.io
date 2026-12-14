@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum machine learning · Q-VAIbe</title>
+<meta name="description" content="Hybrid quantum-classical learning and quantum architecture search at the Q-VAIbe research group.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%234cc9f0' stroke-width='3.5'/%3E%3Cpath d='M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0' fill='none' stroke='%23b388ff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 27l9 9' stroke='%237ae582' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="Q-VAIbe home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".55" stop-color="#7ae582"/><stop offset="1" stop-color="#b388ff"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
+        <path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>Q-<b>VAI</b>be</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="vibration.html">Vibration</a></li>
+        <li><a href="trustworthy-ai.html">Trustworthy AI</a></li>
+        <li><a href="quantum-ml.html">Quantum ML</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#contact" class="btn primary">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top" class="qm">
+<section class="hero small" aria-label="Quantum machine learning">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <a class="back" href="index.html">← Q-VAIbe home</a>
+    <div class="eyebrow" style="color:var(--c)">Pillar 03</div>
+    <h1>Quantum machine learning</h1>
+    <p class="lead">Hybrid quantum-classical models, automated circuit design, and the question of how far we can trust them.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">The idea</div>
+    <h2 class="rv">A different kind of model, studied honestly</h2>
+    <p class="sub rv">Quantum circuits can be used as trainable machine-learning models. They work with qubits, superposition and entanglement, and offer a very different way to represent data. Today's quantum computers are small and noisy, so we focus on hybrid models in which a small quantum circuit works together with a classical network.</p>
+    <div class="callout rv"><strong>No blanket promises.</strong> A quantum speed-up for learning is not guaranteed. Our questions are practical: when does a quantum component help, how do we find a good circuit automatically, and how far can we trust it on noisy hardware?</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">The hybrid approach</div>
+    <h2 class="rv">Classical and quantum, working together</h2>
+    <div class="pipe p3 rv">
+      <div class="step"><div class="n" style="--c:var(--vib)">01</div><h4>Classical front end</h4><p>A classical network compresses vibration or vision data into a small feature vector that fits on a few qubits.</p></div>
+      <div class="step"><div class="n" style="--c:var(--qm)">02</div><h4>Quantum circuit</h4><p>Data are encoded into qubits, processed by trainable rotations and entangling gates, and measured.</p></div>
+      <div class="step"><div class="n" style="--c:var(--ai)">03</div><h4>Classical optimisation</h4><p>A classical optimiser updates the circuit parameters, and a classical head produces the final decision.</p></div>
+    </div>
+    <div class="detail" style="margin-top:70px">
+      <div class="txt rv">
+        <h3>Anatomy of a variational circuit</h3>
+        <ul>
+          <li><strong>Encode:</strong> gates such as Hadamard and rotations load the data into the qubits.</li>
+          <li><strong>Entangle:</strong> controlled gates such as CNOT link the qubits, creating correlations a classical layer does not have.</li>
+          <li><strong>Rotate:</strong> parameterised rotations Ry(θ) are the trainable weights.</li>
+          <li><strong>Measure:</strong> expectation values are read out and passed to the classical part of the model.</li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <div class="grid g2" style="align-items:center;gap:12px">
+          <svg viewBox="0 0 380 210" role="img" aria-label="Variational quantum circuit diagram" style="font-family:var(--head)">
+            <g stroke="#6b5a9e" stroke-width="1.5">
+              <line x1="20" y1="45" x2="360" y2="45"/><line x1="20" y1="105" x2="360" y2="105"/><line x1="20" y1="165" x2="360" y2="165"/>
+            </g>
+            <g font-size="13" fill="#b388ff" text-anchor="middle">
+              <text x="8" y="50" text-anchor="start" fill="#9aa6c2" font-size="11">q₀</text>
+            </g>
+            <g fill="#131b30" stroke="#b388ff" stroke-width="1.8">
+              <rect x="50" y="30" width="34" height="30" rx="6"/><rect x="50" y="90" width="34" height="30" rx="6"/><rect x="50" y="150" width="34" height="30" rx="6"/>
+              <rect x="150" y="30" width="44" height="30" rx="6"/><rect x="150" y="90" width="44" height="30" rx="6"/><rect x="150" y="150" width="44" height="30" rx="6"/>
+              <rect x="316" y="30" width="34" height="30" rx="6"/><rect x="316" y="90" width="34" height="30" rx="6"/><rect x="316" y="150" width="34" height="30" rx="6"/>
+            </g>
+            <g font-size="12" fill="#e8ecf6" text-anchor="middle">
+              <text x="67" y="50">H</text><text x="67" y="110">H</text><text x="67" y="170">H</text>
+              <text x="172" y="50">Ry(θ₁)</text><text x="172" y="110">Ry(θ₂)</text><text x="172" y="170">Ry(θ₃)</text>
+              <text x="333" y="50">⌖</text><text x="333" y="110">⌖</text><text x="333" y="170">⌖</text>
+            </g>
+            <g stroke="#7ae582" stroke-width="2">
+              <line x1="110" y1="45" x2="110" y2="105"/><line x1="250" y1="105" x2="250" y2="165"/>
+            </g>
+            <g fill="#7ae582"><circle cx="110" cy="45" r="5"/><circle cx="250" cy="105" r="5"/></g>
+            <g stroke="#7ae582" stroke-width="2" fill="#131b30"><circle cx="110" cy="105" r="9"/><circle cx="250" cy="165" r="9"/></g>
+            <g stroke="#7ae582" stroke-width="2"><line x1="110" y1="96" x2="110" y2="114"/><line x1="101" y1="105" x2="119" y2="105"/><line x1="250" y1="156" x2="250" y2="174"/><line x1="241" y1="165" x2="259" y2="165"/></g>
+            <text x="20" y="16" font-size="11" fill="#9aa6c2">encode  →  entangle  →  rotate  →  measure</text>
+          </svg>
+          <svg viewBox="0 0 220 220" role="img" aria-label="Bloch sphere with a rotating state vector">
+            <defs><radialGradient id="sph" cx=".35" cy=".3"><stop offset="0" stop-color="#b388ff" stop-opacity=".35"/><stop offset="1" stop-color="#b388ff" stop-opacity=".02"/></radialGradient></defs>
+            <circle cx="110" cy="110" r="78" fill="url(#sph)" stroke="#b388ff" stroke-width="1.5"/>
+            <ellipse cx="110" cy="110" rx="78" ry="24" fill="none" stroke="#b388ff" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+            <line x1="110" y1="22" x2="110" y2="198" stroke="#6b5a9e" stroke-width="1"/>
+            <line x1="26" y1="110" x2="194" y2="110" stroke="#6b5a9e" stroke-width="1"/>
+            <text x="110" y="16" fill="#e8ecf6" font-size="13" text-anchor="middle">|0⟩</text>
+            <text x="110" y="212" fill="#e8ecf6" font-size="13" text-anchor="middle">|1⟩</text>
+            <g>
+              <line x1="110" y1="110" x2="160" y2="58" stroke="#7ae582" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="160" cy="58" r="6" fill="#7ae582"/>
+              <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="14s" repeatCount="indefinite"/>
+            </g>
+            <circle cx="110" cy="110" r="3" fill="#e8ecf6"/>
+          </svg>
+        </div>
+        <div class="cap"><span>A parameterised quantum circuit (left) and a qubit state on the Bloch sphere (right).</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Research themes</div>
+    <h2 class="rv">What we work on</h2>
+    <div class="grid g2" style="margin-top:40px">
+      <article class="card theme rv"><h3>Quantum machine learning for structural health monitoring</h3><p>Testing whether quantum components add value for vibration-based damage detection, where data are often limited.</p><ul><li>Variational quantum classifiers</li><li>Quantum kernels and feature maps for small-data problems</li></ul><div style="margin-top:14px"><span class="tag">Hybrid QML</span><span class="tag">Kernels</span></div></article>
+      <article class="card theme rv"><h3>Quantum architecture search</h3><p>Applying NAS ideas to quantum circuits to find shallow, noise-resilient designs automatically.</p><ul><li>Quantum reinforcement learning for automated architecture optimisation</li><li>Quantum components as options in a classical NAS search space</li></ul><div style="margin-top:14px"><span class="tag">NAS</span><span class="tag">Reinforcement learning</span></div></article>
+      <article class="card theme rv"><h3>Quantum photonic sensing</h3><p>Using quantum light for vibration measurement, a different route to quantum technology for damage detection.</p><ul><li>Quantum photonics vibrometry for vibration-based damage detection</li></ul><div style="margin-top:14px"><span class="tag">Photonics</span><span class="tag">Sensing</span></div></article>
+      <article class="card theme rv"><h3>Trust on noisy hardware</h3><p>The same trust questions we ask of classical AI apply to quantum models, and noise makes them harder.</p><ul><li>Robustness to gate and readout noise</li><li>Uncertainty of quantum model outputs</li><li>Energy and resource cost of quantum workloads</li></ul><div style="margin-top:14px"><span class="tag">Robustness</span><span class="tag">Uncertainty</span><span class="tag">Green</span></div></article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--c)">Output</div>
+    <h2 class="rv">Related publications</h2>
+    <div class="pubs">
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2026</div><div><h4>Quantum Photonics Vibrometer for Vibration-based Damage Detection</h4><p>Álvaro Romero Mato, Yunhyeok Han, Malvika Garikapati, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1536</em></p></div><span class="tag">Quantum ML</span></div>
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2026</div><div><h4>Toward Quantum Reinforcement Learning for Automated Neural Architecture Optimization in Vision-Based Structural Health Monitoring</h4><p>Álvaro Romero Mato, Boyang Chen, Nathan D Eskue, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1199</em></p></div><span class="tag">Quantum ML</span></div>
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2024</div><div><h4>Quantum machine learning for structural health monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Journal of Physics: Conference Series, 182013</em></p></div><span class="tag">Quantum ML</span></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn ghost" href="https://scholar.google.com/citations?user=Aw7ir7gAAAAJ&hl=en" target="_blank" rel="noopener">Full profile on Google Scholar →</a></p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker grad">Keep exploring</div>
+    <h2 class="rv">The other pillars</h2>
+    <div class="pillar-links"><a class="card pill rv" href="vibration.html" style="--c:var(--vib)"><small>Pillar 01</small><h3>Vibration test &amp; measurement</h3><p>Seeing structures move with cameras and detecting damage early.</p></a><a class="card pill rv" href="trustworthy-ai.html" style="--c:var(--ai)"><small>Pillar 02</small><h3>Trustworthy AI &amp; NAS</h3><p>Green, uncertainty-aware and transparent neural architecture search.</p></a></div>
+    <div style="margin-top:56px;text-align:center"><a class="btn primary" href="index.html#contact">Work or study with us →</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:1.05rem"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:26px;height:26px"><circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/><path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/><path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/></svg><span>Q-<b>VAI</b>be</span></div>
+    <span>© <span id="yr">2026</span> Q-VAIbe research group. All rights reserved.</span>
+  </div>
+</footer>
+<div id="tip" role="status"></div>
+</body>
+</html>

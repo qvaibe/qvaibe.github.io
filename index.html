@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-VAIbe · Vibration, Trustworthy AI &amp; Quantum Machine Learning</title>
+<meta name="description" content="Q-VAIbe is a research group working on vision-based vibration measurement and damage detection, trustworthy Neural Architecture Search (green, uncertainty-aware, transparent AI) and quantum machine learning.">
+<meta property="og:title" content="Q-VAIbe research group">
+<meta property="og:description" content="Vision-based vibration measurement · Trustworthy Neural Architecture Search · Quantum ML">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%234cc9f0' stroke-width='3.5'/%3E%3Cpath d='M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0' fill='none' stroke='%23b388ff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 27l9 9' stroke='%237ae582' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e; --bg2:#0f1629; --card:#131b30; --line:#222d49; --text:#e8ecf6; --muted:#9aa6c2;
+  --vib:#4cc9f0; --ai:#7ae582; --qm:#b388ff; --warn:#ff7a8a;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:18px; --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+canvas{width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--vib);outline-offset:3px;border-radius:6px}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,15,30,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.25rem}
+.brand svg{width:34px;height:34px}
+.brand b{background:linear-gradient(90deg,var(--vib),var(--qm));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:linear-gradient(90deg,var(--vib),var(--qm));color:#06101f}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(124,140,255,.6)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+nav .btn{padding:8px 18px;color:#06101f}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+@media(max-width:860px){
+  .burger{display:block}
+  nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);display:none;padding:8px 0}
+  nav ul.open{display:flex}
+  nav li{width:100%}nav a{display:block;padding:14px 24px}
+}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(10,15,30,.15),rgba(10,15,30,.92) 78%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vib);font-weight:600;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5rem);max-width:15ch;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--vib) 0%,var(--ai) 50%,var(--qm) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,1.8vw,1.28rem);color:var(--muted);max-width:60ch;margin:26px 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.chip{padding:6px 14px;border-radius:999px;font-size:.82rem;border:1px solid var(--line);background:rgba(19,27,48,.7);color:var(--muted)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:110px 0;position:relative}
+section.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+h2{font-size:clamp(1.9rem,4vw,3rem);max-width:22ch;margin-bottom:18px}
+.sub{color:var(--muted);max-width:64ch;font-size:1.06rem}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:1.3rem;margin:14px 0 10px}
+.card p{color:var(--muted);font-size:.98rem}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+.icon svg{width:28px;height:28px}
+.tag{font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px solid currentColor;display:inline-block;margin:0 6px 6px 0;font-weight:500}
+.vib{--c:var(--vib)}.ai{--c:var(--ai)}.qm{--c:var(--qm)}
+.card.pill{border-top:3px solid var(--c)}
+.card.pill:hover{border-color:var(--c)}
+.pill .icon{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.pill .tag{color:var(--c)}
+.pill a.more{color:var(--c);font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;margin-top:14px}
+
+/* DETAIL BLOCKS */
+.detail{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:56px}
+.detail.flip{grid-template-columns:1.25fr 1fr}.detail.flip .txt{order:2}
+@media(max-width:960px){.detail,.detail.flip{grid-template-columns:1fr;gap:30px}.detail.flip .txt{order:0}}
+.txt ul{list-style:none;margin-top:18px}
+.txt li{padding:9px 0 9px 28px;position:relative;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.05)}
+.txt li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:2px;background:var(--c)}
+.txt li strong{color:var(--text);font-weight:600}
+.txt h3{font-size:1.7rem;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.panel .cap{font-size:.78rem;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--muted);padding:7px 14px;font-size:.82rem;cursor:pointer;font-family:var(--body)}
+.seg button[aria-pressed="true"]{background:var(--c);color:#06101f;font-weight:600}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);cursor:pointer}
+.toggle input{accent-color:var(--warn);width:16px;height:16px}
+input[type=range]{accent-color:var(--vib);width:130px}
+.readout{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px;font-family:var(--head)}
+.readout div span{display:block;font-size:.7rem;color:var(--muted);font-family:var(--body);text-transform:uppercase;letter-spacing:.1em}
+.readout div b{font-size:1.25rem}
+#tip{position:fixed;pointer-events:none;background:#06101f;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:.8rem;z-index:99;opacity:0;transition:opacity .15s;max-width:220px}
+
+/* TRUST TRIAD */
+.trust .card{padding:24px}
+.trust h4{font-size:1.1rem;margin:10px 0 6px}
+.trust ul{list-style:none;margin-top:10px}
+.trust li{font-size:.9rem;color:var(--muted);padding:5px 0 5px 18px;position:relative}
+.trust li::before{content:"›";position:absolute;left:4px;color:var(--c)}
+
+/* PIPELINE */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;position:relative}
+.step{padding:26px 22px;background:var(--card);border:1px solid var(--line);position:relative}
+.step:first-child{border-radius:var(--r) 0 0 var(--r)}.step:last-child{border-radius:0 var(--r) var(--r) 0}
+.step .n{font-family:var(--head);font-size:2.4rem;font-weight:700;color:var(--c);opacity:.9}
+.step h4{margin:6px 0 8px;font-size:1.08rem}.step p{font-size:.9rem;color:var(--muted)}
+.step::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+.step:last-child::after{display:none}
+@media(max-width:900px){.pipe{grid-template-columns:1fr}.step,.step:first-child,.step:last-child{border-radius:0}.step:first-child{border-radius:var(--r) var(--r) 0 0}.step:last-child{border-radius:0 0 var(--r) var(--r)}.step::after{display:none}}
+
+/* TEAM / PUBS */
+.team-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.person{text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-family:var(--head);font-size:1.7rem;font-weight:700;color:#06101f;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.person h3{font-size:1.1rem;margin:0}.person .role{color:var(--c1);font-size:.85rem;font-weight:600;margin:2px 0 8px}
+.person p{font-size:.88rem;color:var(--muted)}
+.pubs{margin-top:28px;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:70px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.pub .yr{font-family:var(--head);color:var(--muted);font-weight:600}
+.pub h4{font-size:1.05rem;font-family:var(--body);font-weight:600;margin-bottom:3px}
+.pub p{font-size:.88rem;color:var(--muted)}
+.pub .tag{color:var(--c)}
+@media(max-width:640px){.pub{grid-template-columns:1fr}}
+.notice{margin-top:22px;padding:14px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.88rem}
+
+/* CONTACT */
+.join{background:linear-gradient(135deg,rgba(76,201,240,.12),rgba(179,136,255,.14));border:1px solid var(--line);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.join{grid-template-columns:1fr;padding:34px 26px}}
+.join h2{margin-bottom:12px}
+.contact-list{list-style:none;display:grid;gap:14px;color:var(--muted)}
+.contact-list b{color:var(--text);display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Q-VAIbe home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".55" stop-color="#7ae582"/><stop offset="1" stop-color="#b388ff"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
+        <path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>Q-<b>VAI</b>be</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#vibration">Vibration</a></li>
+        <li><a href="#trustworthy">Trustworthy AI</a></li>
+        <li><a href="#quantum">Quantum ML</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact" class="btn primary">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Research group</div>
+    <h1>Seeing vibrations. Building <span class="grad">AI you can trust.</span></h1>
+    <p class="lead"><strong>Q-VAIbe</strong> brings together <strong>vision-based vibration measurement</strong>, <strong>trustworthy Neural Architecture Search</strong> and <strong>quantum machine learning</strong> to make structural health monitoring smarter, greener and more dependable.</p>
+    <div class="cta">
+      <a href="#research" class="btn primary">Explore our research →</a>
+      <a href="#contact" class="btn ghost">Work with us</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><i style="background:var(--vib)"></i>Vibration test &amp; measurement</span>
+      <span class="chip"><i style="background:var(--ai)"></i>Trustworthy NAS</span>
+      <span class="chip"><i style="background:var(--qm)"></i>Quantum ML</span>
+    </div>
+  </div>
+  <div class="scroll">Scroll</div>
+</section>
+
+<!-- RESEARCH OVERVIEW -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="kicker grad">What we do</div>
+    <h2 class="rv">Three pillars, one vision</h2>
+    <p class="sub rv">The name says it: <strong>Q</strong>uantum, <strong>V</strong>ibration, <strong>AI</strong> and the <em>vibe</em> of a group that likes to see, measure and understand how things move. Our goal is measurement and learning systems that are accurate, efficient and honest about what they know.</p>
+    <div class="grid g3" style="margin-top:46px">
+      <article class="card pill vib rv">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/></svg></div>
+        <h3>Vibration test &amp; measurement</h3>
+        <p>Camera-based, contactless measurement of structural vibrations and learning-based damage detection.</p>
+        <div style="margin-top:14px"><span class="tag">Vision-based</span><span class="tag">Modal analysis</span><span class="tag">Damage detection</span></div>
+        <a class="more" href="#vibration">Learn more →</a>
+      </article>
+      <article class="card pill ai rv">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Trustworthy AI &amp; NAS</h3>
+        <p>Neural Architecture Search that optimises for accuracy <em>and</em> sustainability, reliability and transparency.</p>
+        <div style="margin-top:14px"><span class="tag">Green AI</span><span class="tag">Uncertainty-aware</span><span class="tag">Explainable</span></div>
+        <a class="more" href="#trustworthy">Learn more →</a>
+      </article>
+      <article class="card pill qm rv">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
+        <h3>Quantum machine learning</h3>
+        <p>Variational quantum circuits and hybrid models, and how to search and trust them on near-term hardware.</p>
+        <div style="margin-top:14px"><span class="tag">Hybrid QML</span><span class="tag">Quantum kernels</span><span class="tag">Circuit search</span></div>
+        <a class="more" href="#quantum">Learn more →</a>
+      </article>
+    </div>
+
+    <!-- Integrated pipeline -->
+    <h3 style="font-size:1.5rem;margin-top:90px" class="rv">How the pillars fit together</h3>
+    <div class="pipe rv">
+      <div class="step vib"><div class="n" style="--c:var(--vib)">01</div><h4>See</h4><p>Cameras capture structures in operation. Vision algorithms extract displacement and vibration signals without touching the structure.</p></div>
+      <div class="step ai"><div class="n" style="--c:var(--ai)">02</div><h4>Search</h4><p>NAS automatically designs compact networks tuned to the data, balancing accuracy, energy and robustness.</p></div>
+      <div class="step qm"><div class="n" style="--c:var(--qm)">03</div><h4>Quantum-enhance</h4><p>Hybrid quantum-classical layers and quantum kernels are explored as new building blocks in the search space.</p></div>
+      <div class="step"><div class="n" style="--c:var(--warn)">04</div><h4>Trust</h4><p>Every damage prediction ships with calibrated uncertainty and an explanation an engineer can verify.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBRATION -->
+<section id="vibration">
+  <div class="wrap vib">
+    <div class="kicker" style="color:var(--vib)">Pillar 01</div>
+    <h2 class="rv">Vibration test &amp; measurement</h2>
+    <p class="sub rv">Every structure vibrates, and changes in how it vibrates reveal changes in its health. We replace bulky sensor installations with ordinary cameras and let algorithms do the sensing.</p>
+    <div class="detail">
+      <div class="txt rv">
+        <h3>Vision-based vibration measurement &amp; damage detection</h3>
+        <ul>
+          <li><strong>Contactless sensing</strong>: full-field displacement from video, with thousands of virtual sensors instead of a few accelerometers.</li>
+          <li><strong>Computer vision methods</strong>: optical flow, feature and point tracking, phase-based motion extraction and learned motion estimators.</li>
+          <li><strong>Operational modal analysis</strong>: natural frequencies, damping and mode shapes identified from ambient excitation.</li>
+          <li><strong>Damage detection</strong>: deep models that read frequency shifts, mode-shape curvature and raw video for early, localised damage indicators.</li>
+          <li><strong>Field-ready</strong>: robustness to lighting, camera motion and noise, from lab specimens to bridges and machinery.</li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Mode number" id="modeSeg">
+            <button aria-pressed="true" data-m="1">Mode 1</button><button aria-pressed="false" data-m="2">Mode 2</button><button aria-pressed="false" data-m="3">Mode 3</button><button aria-pressed="false" data-m="4">Mode 4</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="dmg"> Introduce damage</label>
+        </div>
+        <canvas id="beam" height="290" aria-label="Animated beam with camera tracking markers showing a vibration mode shape"></canvas>
+        <div class="readout">
+          <div><span>Frequency</span><b id="rf">12.4 Hz</b></div>
+          <div><span>Shift vs. healthy</span><b id="rs">0.0 %</b></div>
+          <div><span>Status</span><b id="rst" style="color:var(--ai)">Healthy</b></div>
+        </div>
+        <div class="cap"><span>Interactive illustration: camera markers track a vibrating beam. Slowed down; values are illustrative.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTWORTHY AI -->
+<section id="trustworthy" class="alt">
+  <div class="wrap ai">
+    <div class="kicker" style="color:var(--ai)">Pillar 02</div>
+    <h2 class="rv">Trustworthy AI, designed by search</h2>
+    <p class="sub rv">Neural Architecture Search (NAS) automates the design of neural networks. We make that search <em>multi-objective</em>: the best architecture is not just the most accurate one, but the one that is efficient, reliable and understandable.</p>
+
+    <div class="detail flip">
+      <div class="panel rv">
+        <svg id="nas" viewBox="0 0 560 320" role="img" aria-label="Search space of candidate operations with one highlighted architecture path"></svg>
+        <div class="cap"><span>NAS explores a space of candidate operations; the highlighted path is one selected architecture.</span></div>
+      </div>
+      <div class="txt rv">
+        <h3>Neural Architecture Search</h3>
+        <p class="sub" style="font-size:1rem">Instead of hand-crafting networks, we let search strategies (evolutionary, gradient-based, Bayesian, zero-cost proxies) discover them, with trust requirements built into the objective, not bolted on afterwards.</p>
+        <ul>
+          <li><strong>Multi-objective search</strong> across accuracy, cost, calibration and interpretability.</li>
+          <li><strong>Efficient evaluation</strong> with weight sharing and training-free proxies to keep the search itself green.</li>
+          <li><strong>Domain-aware spaces</strong> for vibration signals and vision-based measurement data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g3 trust" style="margin-top:56px">
+      <div class="card pill rv" style="--c:var(--ai)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19c2-5 5-8 9-10"/></svg></div>
+        <h4>Green AI</h4>
+        <p style="font-size:.93rem">Intelligence with a small footprint.</p>
+        <ul><li>Energy- and FLOP-aware search</li><li>Compact, hardware-friendly models for edge devices</li><li>Cheap search via zero-cost proxies</li><li>Carbon reporting of experiments</li></ul>
+      </div>
+      <div class="card pill rv" style="--c:var(--vib)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-10 6-10" opacity=".4"/><path d="M3 12h18"/><path d="M12 4v16"/></svg></div>
+        <h4>Uncertainty-aware AI</h4>
+        <p style="font-size:.93rem">Models that know what they don't know.</p>
+        <ul><li>Calibrated predictive uncertainty (ensembles, Bayesian, conformal)</li><li>Reliable under data and sensor noise</li><li>Robust to distribution shift and adversarial perturbations</li><li>Reject or flag low-confidence predictions</li></ul>
+      </div>
+      <div class="card pill rv" style="--c:#ffb454">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h4>Transparent AI</h4>
+        <p style="font-size:.93rem">Decisions an engineer can inspect.</p>
+        <ul><li><strong>Explainability</strong>: saliency, attribution, counterfactuals</li><li><strong>Interpretability</strong>: inherently readable architectures</li><li>Physics-consistent explanations for damage localisation</li><li>Interpretability as a NAS objective</li></ul>
+      </div>
+    </div>
+
+    <div class="panel rv" style="margin-top:44px">
+      <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
+        <div><h3 style="font-size:1.35rem">Trade-offs in trustworthy NAS</h3><p class="sub" style="font-size:.95rem">Each dot is a candidate architecture. Switch the objective to see how the Pareto-optimal set changes.</p></div>
+        <div class="seg" id="paretoSeg" role="group" aria-label="Second objective" style="--c:var(--ai)">
+          <button aria-pressed="true" data-k="energy">Energy (Green)</button>
+          <button aria-pressed="false" data-k="ece">Calibration error (Uncertainty)</button>
+          <button aria-pressed="false" data-k="cx">Complexity (Transparent)</button>
+        </div>
+      </div>
+      <svg id="pareto" viewBox="0 0 720 360" role="img" aria-label="Scatter plot of accuracy versus a trust objective with Pareto front"></svg>
+      <div class="cap"><span>Illustrative synthetic data to explain the concept, not experimental results.</span><span><span style="color:var(--ai)">●</span> Pareto-optimal &nbsp; <span style="color:#5a6788">●</span> dominated</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUANTUM -->
+<section id="quantum">
+  <div class="wrap qm">
+    <div class="kicker" style="color:var(--qm)">Pillar 03</div>
+    <h2 class="rv">Quantum machine learning</h2>
+    <p class="sub rv">Quantum circuits offer a new kind of model: parameterised, expressive and fundamentally different from classical networks. We study when they help, how to design them automatically, and how far they can be trusted.</p>
+    <div class="detail">
+      <div class="txt rv">
+        <h3>Hybrid quantum-classical learning</h3>
+        <ul>
+          <li><strong>Variational quantum circuits</strong> as trainable layers inside classical networks.</li>
+          <li><strong>Quantum kernels &amp; feature maps</strong> for small-data classification and anomaly detection.</li>
+          <li><strong>Quantum architecture search</strong>: applying NAS ideas to find shallow, noise-resilient circuits.</li>
+          <li><strong>Trust on noisy hardware</strong>: uncertainty, robustness to gate noise and energy-cost awareness.</li>
+          <li><strong>Application</strong>: testing whether quantum components add value for vibration and damage data.</li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <div class="grid g2" style="align-items:center;gap:12px">
+          <svg viewBox="0 0 380 210" role="img" aria-label="Variational quantum circuit diagram" style="font-family:var(--head)">
+            <g stroke="#6b5a9e" stroke-width="1.5">
+              <line x1="20" y1="45" x2="360" y2="45"/><line x1="20" y1="105" x2="360" y2="105"/><line x1="20" y1="165" x2="360" y2="165"/>
+            </g>
+            <g font-size="13" fill="#b388ff" text-anchor="middle">
+              <text x="8" y="50" text-anchor="start" fill="#9aa6c2" font-size="11">q₀</text>
+            </g>
+            <g fill="#131b30" stroke="#b388ff" stroke-width="1.8">
+              <rect x="50" y="30" width="34" height="30" rx="6"/><rect x="50" y="90" width="34" height="30" rx="6"/><rect x="50" y="150" width="34" height="30" rx="6"/>
+              <rect x="150" y="30" width="44" height="30" rx="6"/><rect x="150" y="90" width="44" height="30" rx="6"/><rect x="150" y="150" width="44" height="30" rx="6"/>
+              <rect x="316" y="30" width="34" height="30" rx="6"/><rect x="316" y="90" width="34" height="30" rx="6"/><rect x="316" y="150" width="34" height="30" rx="6"/>
+            </g>
+            <g font-size="12" fill="#e8ecf6" text-anchor="middle">
+              <text x="67" y="50">H</text><text x="67" y="110">H</text><text x="67" y="170">H</text>
+              <text x="172" y="50">Ry(θ₁)</text><text x="172" y="110">Ry(θ₂)</text><text x="172" y="170">Ry(θ₃)</text>
+              <text x="333" y="50">⌖</text><text x="333" y="110">⌖</text><text x="333" y="170">⌖</text>
+            </g>
+            <g stroke="#7ae582" stroke-width="2">
+              <line x1="110" y1="45" x2="110" y2="105"/><line x1="250" y1="105" x2="250" y2="165"/>
+            </g>
+            <g fill="#7ae582"><circle cx="110" cy="45" r="5"/><circle cx="250" cy="105" r="5"/></g>
+            <g stroke="#7ae582" stroke-width="2" fill="#131b30"><circle cx="110" cy="105" r="9"/><circle cx="250" cy="165" r="9"/></g>
+            <g stroke="#7ae582" stroke-width="2"><line x1="110" y1="96" x2="110" y2="114"/><line x1="101" y1="105" x2="119" y2="105"/><line x1="250" y1="156" x2="250" y2="174"/><line x1="241" y1="165" x2="259" y2="165"/></g>
+            <text x="20" y="16" font-size="11" fill="#9aa6c2">encode  →  entangle  →  rotate  →  measure</text>
+          </svg>
+          <svg viewBox="0 0 220 220" role="img" aria-label="Bloch sphere with a rotating state vector">
+            <defs><radialGradient id="sph" cx=".35" cy=".3"><stop offset="0" stop-color="#b388ff" stop-opacity=".35"/><stop offset="1" stop-color="#b388ff" stop-opacity=".02"/></radialGradient></defs>
+            <circle cx="110" cy="110" r="78" fill="url(#sph)" stroke="#b388ff" stroke-width="1.5"/>
+            <ellipse cx="110" cy="110" rx="78" ry="24" fill="none" stroke="#b388ff" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+            <line x1="110" y1="22" x2="110" y2="198" stroke="#6b5a9e" stroke-width="1"/>
+            <line x1="26" y1="110" x2="194" y2="110" stroke="#6b5a9e" stroke-width="1"/>
+            <text x="110" y="16" fill="#e8ecf6" font-size="13" text-anchor="middle">|0⟩</text>
+            <text x="110" y="212" fill="#e8ecf6" font-size="13" text-anchor="middle">|1⟩</text>
+            <g>
+              <line x1="110" y1="110" x2="160" y2="58" stroke="#7ae582" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="160" cy="58" r="6" fill="#7ae582"/>
+              <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="14s" repeatCount="indefinite"/>
+            </g>
+            <circle cx="110" cy="110" r="3" fill="#e8ecf6"/>
+          </svg>
+        </div>
+        <div class="cap"><span>A parameterised quantum circuit (left) and a qubit state on the Bloch sphere (right).</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="alt">
+  <div class="wrap">
+    <div class="kicker grad">People</div>
+    <h2 class="rv">The team</h2>
+    <p class="sub rv">A multidisciplinary group of engineers, computer scientists and physicists.</p>
+    <!-- EDIT: team members. Copy an <article> block to add someone. -->
+    <h3 style="font-size:1.25rem;margin-top:44px" class="rv">Current members</h3>
+    <div class="grid team-grid" style="margin-top:20px">
+      <article class="card person rv"><div class="avatar" style="--c1:#4cc9f0;--c2:#b388ff">VY</div><h3>Dr. Vahid Yaghoubi</h3><div class="role" style="--c1:var(--vib)">Group leader</div><p>Vibration engineering, trustworthy AI and Neural Architecture Search.</p></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#4cc9f0;--c2:#7ae582">YH</div><h3>Dr. Yunhyeok Han</h3><div class="role" style="--c1:var(--vib)">Postdoctoral researcher</div><p>Vision-based vibration measurement and damage detection.</p></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#7ae582;--c2:#4cc9f0">AC</div><h3>Afonso Mestre Pinheirinho Simões Costa</h3><div class="role" style="--c1:var(--ai)">PhD researcher</div></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#7ae582;--c2:#ffb454">GD</div><h3>George Dimogiannis</h3><div class="role" style="--c1:var(--ai)">PhD researcher</div></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#b388ff;--c2:#4cc9f0">AM</div><h3>Alvaro Romero Mato</h3><div class="role" style="--c1:var(--qm)">PhD researcher</div><p>Quantum photonics and quantum machine learning for structural health monitoring.</p></article>
+    </div>
+    <h3 style="font-size:1.25rem;margin-top:60px" class="rv">Alumni</h3>
+    <div class="grid team-grid" style="margin-top:20px">
+      <article class="card person rv"><div class="avatar" style="--c1:#6b7aa8;--c2:#3a4770">AM</div><h3>Dr. Amalia Macali</h3><div class="role" style="--c1:var(--muted)">Postdoctoral researcher</div><p>Robust and interpretable prediction with neural networks and Gaussian processes.</p></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#6b7aa8;--c2:#3a4770">GS</div><h3>Dr. Georg Soimiris</h3><div class="role" style="--c1:var(--muted)">Postdoctoral researcher</div><p>Robust and interpretable prediction with neural networks and Gaussian processes.</p></article>
+      <article class="card person rv"><div class="avatar" style="--c1:#6b7aa8;--c2:#3a4770">SS</div><h3>Dr. Sasan Salmani Pour Avval</h3><div class="role" style="--c1:var(--muted)">PhD (graduated)</div><p>Neural Architecture Search and automated neural network generation.</p></article>
+    </div>
+    <p class="notice" style="margin-top:36px">Interested in joining? We regularly supervise MSc and PhD projects. <a href="#contact" style="text-decoration:underline">Get in touch</a>.</p>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="kicker grad">Output</div>
+    <h2 class="rv">Publications</h2>
+    <div class="seg" id="pubSeg" role="group" aria-label="Filter publications" style="--c:var(--vib);margin-top:10px">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="vib">Vibration</button><button aria-pressed="false" data-f="ai">Trustworthy AI</button><button aria-pressed="false" data-f="qm">Quantum ML</button><button aria-pressed="false" data-f="other">Materials &amp; biomechanics</button>
+    </div>
+    <!-- Publications imported from Google Scholar (BibTeX). data-p = vib | ai | qm | other -->
+    <div class="pubs" id="pubs">
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2026</div><div><h4>Scalable road infrastructure monitoring using embedded fiber Bragg grating sensors based on wavelet scattering-long short-term memory autoencoder</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Navid Hasheminejad, Nasser Ghaderi, David Hernando et al.</p><p><em>Automation in Construction 182, 106724</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2026</div><div><h4>An edge-enabled lightweight intelligent framework for structural health monitoring with strain-temperature sensing using wavelet scattering and 1D convolutional autoencoders</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Navid Hasheminejad, Wim Van den bergh, David Hernando</p><p><em>Journal of Civil Structural Health Monitoring 16(5), 69</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2026</div><div><h4>Quantum Photonics Vibrometer for Vibration-based Damage Detection</h4><p>Álvaro Romero Mato, Yunhyeok Han, Malvika Garikapati, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1536</em></p></div><span class="tag">Quantum ML</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2026</div><div><h4>Framework for event-based modal parameter estimation</h4><p>Yunhyeok Han, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1375</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2026</div><div><h4>Toward Quantum Reinforcement Learning for Automated Neural Architecture Optimization in Vision-Based Structural Health Monitoring</h4><p>Álvaro Romero Mato, Boyang Chen, Nathan D Eskue, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>12th European Workshop on Structural Health Monitoring 2026, 1199</em></p></div><span class="tag">Quantum ML</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Systematic review on neural architecture search</h4><p>Sasan Salmani Pour Avval, Nathan D Eskue, Roger M Groves, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Artificial Intelligence Review 58(3), 73</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Automated neural network generation for industrial datasets, application to laser powder bed fusion</h4><p>Sasan Salmani Pour Avval, Titouan Abadie, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Journal of Intelligent Manufacturing, 1–13</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2025</div><div><h4>Combining Neural Networks with Gaussian Processes for Robust and Interpretable Prediction</h4><p>Amalia Macali, Georgios Soimoiris, Nathan Eskue, <strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>6th International Conference on Uncertainty Quantification in Computational Science and Engineering, UNCECOMP 2025</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2025</div><div><h4>Field and experimental evaluation of a probabilistic-based health indicator for efficient road health monitoring via FBG sensor network</h4><p>Ali Golmohammadi, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Nasser Ghaderi, Navid Hasheminejad, Nizar Lajnef, Wim Van den Bergh, David Hernando</p><p><em>Structural Health Monitoring, 14759217251393491</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2025</div><div><h4>Data Compression of Large-Scale FBG Sensor Networks for Health Monitoring Applications</h4><p>Ali Golmohammadi, Navid Hasheminejad, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Nizar Lajnef, Wim Van den Bergh, David Hernando</p><p><em>RILEM Spring Convention and Conference, 537–547</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="ai" style="--c:var(--ai)"><div class="yr">2024</div><div><h4>Retrosynthetic life cycle assessment: a short perspective on the sustainability of integrating thermoplastics and artificial intelligence into composite systems</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Baris Kumru</p><p><em>Advanced Sustainable Systems 8(5), 2300543</em></p></div><span class="tag">Trustworthy AI</span></div>
+      <div class="pub" data-p="qm" style="--c:var(--qm)"><div class="yr">2024</div><div><h4>Quantum machine learning for structural health monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong></p><p><em>Journal of Physics: Conference Series, 182013</em></p></div><span class="tag">Quantum ML</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2023</div><div><h4>Integrated interval Mahalanobis classification system for the quality classification of turbine blades based on vibrational data incorporating measurement uncertainty</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring 22(1), 166–179</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="other" style="--c:#ffb454"><div class="yr">2023</div><div><h4>On the fracture behavior of cortical bone microstructure: the effects of morphology and material characteristics of bone structural components</h4><p>P Allahyari, M Silani, <strong style="color:var(--text)">V Yaghoubi</strong>, P Milovanovic, FN Schmidt, B Busse, M Qwamizadeh</p><p><em>Journal of the mechanical behavior of biomedical materials 137, 105530</em></p></div><span class="tag">Materials &amp; biomechanics</span></div>
+      <div class="pub" data-p="other" style="--c:#ffb454"><div class="yr">2023</div><div><h4>Data-Driven Support Vector Machine to Predict Thin-Walled Tube Energy Absorbers Behavior</h4><p>Mostafa Ghasemi, Mohammad Silani, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Franco Concli</p><p><em>International Symposium on Industrial Engineering and Automation, 642–654</em></p></div><span class="tag">Materials &amp; biomechanics</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>A novel multi-classifier information fusion based on Dempster–Shafer theory: application to vibration-based fault detection</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring 21(2), 596–612</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>An ensemble classifier for vibration-based quality monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Mechanical Systems and Signal Processing 165, 108341</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2022</div><div><h4>CNN-DST: ensemble deep learning based on Dempster-Shafer theory for vibration-based fault recognition</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>Structural Health Monitoring, 14759217211050012</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="other" style="--c:#ffb454"><div class="yr">2022</div><div><h4>A stochastic approach to estimate intraocular pressure and dynamic corneal responses of the cornea</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Hamed Setayeshnasab, Peiman Mosaddegh, Mahmoud Kadkhodaei</p><p><em>journal of the mechanical behavior of biomedical materials 130, 105210</em></p></div><span class="tag">Materials &amp; biomechanics</span></div>
+      <div class="pub" data-p="other" style="--c:#ffb454"><div class="yr">2022</div><div><h4>Performance prediction of thin-walled tube energy absorbers using machine learning</h4><p>Mostafa Ghasemi, Mohammad Silani, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Franco Concli</p><p><em>International Symposium on Industrial Engineering and Automation, 87–99</em></p></div><span class="tag">Materials &amp; biomechanics</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Mahalanobis classification system (MCS) integrated with binary particle swarm optimization for robust quality classification of complex metallic turbine blades</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim Van Paepegem, Mathias Kersemans</p><p><em>Mechanical Systems and Signal Processing 146, 107060</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="other" style="--c:#ffb454"><div class="yr">2021</div><div><h4>Modeling detrimental effects of high surface roughness on the fatigue behavior of additively manufactured Ti-6Al-4V alloys</h4><p>Tien Dung Dinh, Shiwei Han, <strong style="color:var(--text)">V Yaghoubi</strong>, Hao Xiang, H Erdelyi, T Craeghs, Joost Segers, Wim Van Paepegem</p><p><em>International Journal of Fatigue 144, 106034</em></p></div><span class="tag">Materials &amp; biomechanics</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Vibrational quality classification of metallic turbine blades under measurement uncertainty</h4><p>Liangliang Cheng, <strong style="color:var(--text)">Vahid Yaghoubi</strong>, Wim V Paepegem, Mathias Kersemans</p><p><em>arXiv preprint arXiv:2110.09099</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Data preparation for training CNNs: Application to vibration-based condition monitoring</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>1st NeurIPS Data-Centric AI workshop (DCAI 2021)</em></p></div><span class="tag">Vibration</span></div>
+      <div class="pub" data-p="vib" style="--c:var(--vib)"><div class="yr">2021</div><div><h4>Vibration-based condition monitoring by ensemble deep learning</h4><p><strong style="color:var(--text)">Vahid Yaghoubi</strong>, Liangliang Cheng, Wim Van Paepegem, Mathias Kersemans</p><p><em>European NDT &amp; CM2021</em></p></div><span class="tag">Vibration</span></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn ghost" href="https://scholar.google.com/citations?user=Aw7ir7gAAAAJ&hl=en" target="_blank" rel="noopener">Full profile on Google Scholar →</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="join rv">
+      <div>
+        <div class="kicker" style="color:var(--vib)">Join us</div>
+        <h2>Let's build trustworthy intelligence together</h2>
+        <p class="sub" style="margin-bottom:26px">We welcome PhD candidates, postdocs, thesis students and industry or academic partners interested in vibration monitoring, trustworthy AI and quantum ML.</p>
+        <a class="btn primary" href="mailto:v.yaghoubi@tudelft.nl?subject=Q-VAIbe%20enquiry">Email the group →</a>
+      </div>
+      <ul class="contact-list">
+        <li><b>Email</b>v.yaghoubi@tudelft.nl</li>
+        <li><b>Institution</b>TU Delft · Faculty of Aerospace Engineering</li>
+        <li><b>Address</b>Building 62, Kluyverweg 1<br>2629 HS Delft, The Netherlands</li>
+        <li><b>Links</b><a href="#" style="text-decoration:underline">GitHub</a> · <a href="#" style="text-decoration:underline">Google Scholar</a> · <a href="#" style="text-decoration:underline">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:1.05rem"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:26px;height:26px"><circle cx="20" cy="20" r="14" fill="none" stroke="url(#lg)" stroke-width="3.2"/><path d="M7 20q3.2-9 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#e8ecf6" stroke-width="2.6" stroke-linecap="round"/><path d="M26 27l9 9" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/></svg><span>Q-<b>VAI</b>be</span></div>
+    <span>© <span id="yr">2026</span> Q-VAIbe research group. All rights reserved.</span>
+  </div>
+</footer>
+<div id="tip" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* canvas helper */
+function fit(c,h){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,hh=h||c.clientHeight;c.width=w*d;c.height=hh*d;c.style.height=hh+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w,h:hh}}
+function visible(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+
+/* ---------- HERO: vibration waves + network nodes ---------- */
+const hc=$('#heroCanvas');let H=fit(hc);
+addEventListener('resize',()=>{H=fit(hc)});
+const cols=['76,201,240','122,229,130','179,136,255'];
+function hero(t){
+  const {x,w,h}=H;x.clearRect(0,0,w,h);
+  const cy=h*.55;
+  for(let k=0;k<3;k++){
+    x.beginPath();
+    for(let i=0;i<=w;i+=6){
+      const u=i/w, env=Math.sin(Math.PI*u)*.9+.1;
+      const y=cy+Math.sin(u*(7+k*3)+t*(.9+k*.35)+k*2)*(46+k*14)*env + Math.sin(u*23+t*2.2)*8*env*(k===0?1:0);
+      i?x.lineTo(i,y):x.moveTo(i,y)
+    }
+    x.strokeStyle=`rgba(${cols[k]},${.55-k*.12})`;x.lineWidth=2.2-k*.4;x.stroke();
+  }
+  /* network nodes riding on wave 0, linked to a second row */
+  const N=Math.max(8,Math.floor(w/90)),pts=[],pts2=[];
+  for(let i=0;i<N;i++){
+    const u=(i+.5)/N,env=Math.sin(Math.PI*u)*.9+.1;
+    pts.push([u*w,cy+Math.sin(u*7+t*.9)*46*env+Math.sin(u*23+t*2.2)*8*env]);
+    pts2.push([u*w+30*Math.sin(t*.5+i),cy+150+Math.sin(t*.7+i*1.7)*16]);
+  }
+  x.lineWidth=1;
+  pts.forEach((p,i)=>{[i-1,i,i+1].forEach(j=>{if(pts2[j]){x.strokeStyle='rgba(179,136,255,.16)';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(pts2[j][0],pts2[j][1]);x.stroke()}})});
+  pts.forEach(p=>{x.fillStyle='rgba(76,201,240,.95)';x.beginPath();x.arc(p[0],p[1],3.4,0,7);x.fill()});
+  pts2.forEach(p=>{x.fillStyle='rgba(179,136,255,.8)';x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()});
+}
+
+/* ---------- BEAM DEMO ---------- */
+const bc=$('#beam');let B=fit(bc,290),mode=1,dmgOn=false;
+addEventListener('resize',()=>{B=fit(bc,290)});
+const XD=.35,F1=12.4;
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;$$('#modeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));info()});
+$('#dmg').addEventListener('change',e=>{dmgOn=e.target.checked;info()});
+function freq(n,d){const f=F1*n*n;return d?f*(1-.06*Math.pow(Math.sin(n*Math.PI*XD),2)):f}
+function info(){
+  const f=freq(mode,dmgOn),f0=freq(mode,false),s=(f-f0)/f0*100;
+  $('#rf').textContent=f.toFixed(1)+' Hz';$('#rs').textContent=s.toFixed(1)+' %';
+  const st=$('#rst');
+  if(!dmgOn){st.textContent='Healthy';st.style.color='var(--ai)'}
+  else if(Math.abs(s)<.5){st.textContent='Insensitive mode';st.style.color='#ffb454'}
+  else{st.textContent='Damage detected';st.style.color='var(--warn)'}
+}
+function beam(t){
+  const {x,w,h}=B;x.clearRect(0,0,w,h);
+  const L=w-120,x0=60,y0=h*.5,A=h*.2;
+  const phase=Math.sin(t*(.9+mode*.9));
+  const shape=u=>{let s=Math.sin(mode*Math.PI*u);if(dmgOn){s-=.12*Math.exp(-Math.pow((u-XD)/.06,2))*Math.sign(Math.sin(mode*Math.PI*XD)||1)*Math.abs(s>0?1:1)*.9}return s};
+  /* grid */
+  x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;
+  for(let i=0;i<=10;i++){x.beginPath();x.moveTo(x0+L*i/10,20);x.lineTo(x0+L*i/10,h-20);x.stroke()}
+  x.setLineDash([5,6]);x.strokeStyle='rgba(255,255,255,.2)';x.beginPath();x.moveTo(x0,y0);x.lineTo(x0+L,y0);x.stroke();x.setLineDash([]);
+  /* envelope ghost */
+  x.strokeStyle='rgba(76,201,240,.18)';x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const yy=y0-A*shape(u);i?x.lineTo(x0+L*u,yy):x.moveTo(x0+L*u,yy)}x.stroke();
+  x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const yy=y0+A*shape(u);i?x.lineTo(x0+L*u,yy):x.moveTo(x0+L*u,yy)}x.stroke();
+  /* beam */
+  x.beginPath();for(let i=0;i<=120;i++){const u=i/120,yy=y0-A*phase*shape(u);i?x.lineTo(x0+L*u,yy):x.moveTo(x0+L*u,yy)}
+  x.lineWidth=9;x.lineCap='round';x.strokeStyle='#27456b';x.stroke();x.lineWidth=3;x.strokeStyle='#4cc9f0';x.stroke();
+  /* supports */
+  x.fillStyle='#9aa6c2';[x0,x0+L].forEach(px=>{x.beginPath();x.moveTo(px,y0+8);x.lineTo(px-14,y0+30);x.lineTo(px+14,y0+30);x.closePath();x.fill()});
+  /* damage */
+  if(dmgOn){const px=x0+L*XD,py=y0-A*phase*shape(XD);x.strokeStyle='#ff7a8a';x.lineWidth=2;x.beginPath();x.moveTo(px-6,py-9);x.lineTo(px,py+2);x.lineTo(px+6,py-9);x.stroke();x.fillStyle='#ff7a8a';x.font='600 11px Inter,sans-serif';x.textAlign='center';x.fillText('crack',px,py-16)}
+  /* tracking markers */
+  const M=9;for(let i=1;i<=M;i++){const u=i/(M+1),px=x0+L*u,py=y0-A*phase*shape(u);
+    x.strokeStyle='#7ae582';x.lineWidth=1.5;x.strokeRect(px-8,py-8,16,16);x.fillStyle='#7ae582';x.beginPath();x.arc(px,py,2.2,0,7);x.fill()}
+  /* viewfinder */
+  x.strokeStyle='rgba(232,236,246,.8)';x.lineWidth=2;const m=10,c=18;
+  [[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(([a,b,sx,sy])=>{x.beginPath();x.moveTo(a,b+sy*c);x.lineTo(a,b);x.lineTo(a+sx*c,b);x.stroke()});
+  x.fillStyle='#ff7a8a';x.beginPath();x.arc(26,28,4,0,7);x.fill();x.fillStyle='rgba(232,236,246,.8)';x.font='600 11px Inter,sans-serif';x.textAlign='left';x.fillText('REC · tracking '+M+' points',36,32);
+}
+info();
+
+/* animation loop (only when visible) */
+function loop(ms){const t=ms/1000;if(!reduce||!loop.once){if(visible(hc))hero(t);if(visible(bc))beam(t);loop.once=true}
+  if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+if(reduce){addEventListener('resize',()=>{hero(0);beam(.8)});['modeSeg','dmg'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setTimeout(()=>beam(.8),0)))}
+
+/* ---------- NAS search-space graphic ---------- */
+(function(){
+  const svg=$('#nas'),W=560,Hh=320,cols=5,rows=4,ns='http://www.w3.org/2000/svg';
+  const ops=['conv 3×3','conv 5×5','dilated','skip','pool','attention','quantum'];
+  const path=[1,2,0,3,1];
+  const px=c=>70+c*(W-140)/(cols-1),py=r=>70+r*(Hh-120)/(rows-1);
+  let s='';
+  s+=`<text x="${px(0)-40}" y="26" fill="#9aa6c2" font-size="11" font-family="Inter">input</text><text x="${px(cols-1)-10}" y="26" fill="#9aa6c2" font-size="11" font-family="Inter">output</text>`;
+  for(let c=0;c<cols-1;c++)for(let r=0;r<rows;r++)for(let q=0;q<rows;q++){
+    const on=path[c]===r&&path[c+1]===q;
+    if(!on)s+=`<line x1="${px(c)}" y1="${py(r)}" x2="${px(c+1)}" y2="${py(q)}" stroke="#2a3558" stroke-width="1"/>`;
+  }
+  for(let c=0;c<cols-1;c++){const r=path[c],q=path[c+1];
+    s+=`<line x1="${px(c)}" y1="${py(r)}" x2="${px(c+1)}" y2="${py(q)}" stroke="#7ae582" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6">${reduce?'':'<animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.4s" repeatCount="indefinite"/>'}</line>`}
+  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){
+    const on=path[c]===r;
+    s+=`<circle cx="${px(c)}" cy="${py(r)}" r="${on?13:9}" fill="${on?'#7ae582':'#131b30'}" stroke="${on?'#7ae582':'#3a4770'}" stroke-width="2"/>`;
+    if(on){const op=ops[(c*2+r)%ops.length];s+=`<text x="${px(c)}" y="${py(r)+(r>=rows-1?-22:30)}" fill="#e8ecf6" font-size="10.5" text-anchor="middle" font-family="Inter" stroke="#131b30" stroke-width="4" paint-order="stroke">${op}</text>`}
+  }
+  s+=`<text x="${W/2}" y="${Hh-8}" fill="#9aa6c2" font-size="11" text-anchor="middle" font-family="Inter">searchable cell: choose an operation per layer</text>`;
+  svg.innerHTML=s;
+})();
+
+/* ---------- PARETO chart ---------- */
+(function(){
+  const svg=$('#pareto'),tip=$('#tip');
+  let seed=20261214;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const P=[];for(let i=0;i<48;i++){const s=rnd(),q=rnd();
+    P.push({id:i+1,acc:80+15*Math.sqrt(s)+3*(q-.5)*2,energy:.3+9*Math.pow(s,1.6)*(.65+.7*rnd()),ece:2+8*(1-.55*s)*(.35+.9*rnd()),cx:6+42*s*(.55+.9*rnd())})}
+  const K={energy:{l:'Energy per inference (mJ) →  lower is better',f:v=>v.toFixed(1)+' mJ'},ece:{l:'Calibration error, ECE (%) →  lower is better',f:v=>v.toFixed(1)+' %'},cx:{l:'Model complexity (active rules / ops) →  lower is better',f:v=>v.toFixed(0)}};
+  let key='energy';
+  const cA={vib:'#4cc9f0'};
+  function draw(){
+    const W=720,Hh=360,m={l:56,r:20,t:16,b:52};
+    const xs=P.map(p=>p[key]),xmin=Math.min(...xs)*.9,xmax=Math.max(...xs)*1.05;
+    const ymin=78,ymax=98;
+    const X=v=>m.l+(v-xmin)/(xmax-xmin)*(W-m.l-m.r),Y=v=>Hh-m.b-(v-ymin)/(ymax-ymin)*(Hh-m.t-m.b);
+    const sorted=[...P].sort((a,b)=>a[key]-b[key]);let best=-1;const front=[];
+    sorted.forEach(p=>{if(p.acc>best){best=p.acc;front.push(p)}});
+    const fs=new Set(front.map(p=>p.id));
+    let s='';
+    for(let v=80;v<=98;v+=4){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222d49"/><text x="${m.l-10}" y="${Y(v)+4}" fill="#9aa6c2" font-size="11" text-anchor="end" font-family="Inter">${v}</text>`}
+    for(let i=0;i<=5;i++){const v=xmin+(xmax-xmin)*i/5;s+=`<text x="${X(v)}" y="${Hh-m.b+18}" fill="#9aa6c2" font-size="11" text-anchor="middle" font-family="Inter">${v.toFixed(key==='cx'?0:1)}</text>`}
+    s+=`<text x="${(W+m.l)/2}" y="${Hh-10}" fill="#9aa6c2" font-size="12" text-anchor="middle" font-family="Inter">${K[key].l}</text>`;
+    s+=`<text transform="translate(16 ${Hh/2}) rotate(-90)" fill="#9aa6c2" font-size="12" text-anchor="middle" font-family="Inter">Accuracy (%)</text>`;
+    /* front staircase */
+    let d='';front.forEach((p,i)=>{d+=(i?`L${X(p[key])},${Y(front[i-1].acc)}L`:'M')+`${X(p[key])},${Y(p.acc)}`});
+    d+=`L${W-m.r},${Y(front[front.length-1].acc)}`;
+    s+=`<path d="${d}" fill="none" stroke="#7ae582" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>`;
+    P.forEach(p=>{const f=fs.has(p.id);s+=`<circle class="pt" data-i="${p.id-1}" cx="${X(p[key])}" cy="${Y(p.acc)}" r="${f?7:5}" fill="${f?'#7ae582':'#5a6788'}" fill-opacity="${f?1:.65}" stroke="${f?'#fff':'none'}" stroke-width="1.5" tabindex="0" style="cursor:pointer"/>`});
+    svg.innerHTML=s;
+    svg.querySelectorAll('.pt').forEach(c=>{
+      const show=ev=>{const p=P[+c.dataset.i];tip.innerHTML=`<b>Architecture #${p.id}</b><br>Accuracy ${p.acc.toFixed(1)} %<br>${K[key].f(p[key]).replace(/^/,key==='energy'?'Energy ':key==='ece'?'ECE ':'Complexity ')}${fs.has(p.id)?'<br><span style="color:#7ae582">Pareto-optimal</span>':''}`;tip.style.opacity=1;const r=c.getBoundingClientRect();tip.style.left=Math.min(r.left+14,innerWidth-230)+'px';tip.style.top=(r.top-60)+'px'};
+      c.addEventListener('mouseenter',show);c.addEventListener('focus',show);
+      c.addEventListener('mouseleave',()=>tip.style.opacity=0);c.addEventListener('blur',()=>tip.style.opacity=0);
+    });
+  }
+  $('#paretoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;$$('#paretoSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  draw();
+})();
+
+/* ---------- Publications filter ---------- */
+$('#pubSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#pubSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#pubs .pub').forEach(p=>p.style.display=(b.dataset.f==='all'||p.dataset.p===b.dataset.f)?'':'none')});
+})();
+</script>
+</body>
+</html>
